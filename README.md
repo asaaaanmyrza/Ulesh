@@ -1,70 +1,97 @@
 # Ulesh
-Ulesh connects restaurants with charitable organizations across Kazakhstan to help reduce food waste and get surplus food to people in need.
-"Ulesh" (үлес) means "share" or "portion" in Kazakh.
-Note: Ulesh is a student project created for the "Introduction to Open Source Development" course (DPG track). Features marked as planned are not yet implemented.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_Ulesh-238636?style=for-the-badge)](https://asaaaanmyrza.github.io/Ulesh/prototype/)
+> **Student project · Interactive prototype available.** Built for an open source development course. Not a production service.
 
-# Why Ulesh
-Restaurants often have food that is still safe to eat but cannot be sold, while charitable organizations struggle to find reliable food sources. According to the FAO, roughly one third of food produced for human consumption is lost or wasted globally [TODO: add exact source link]. Ulesh makes it easier for both sides to find each other and coordinate donations.
-Ulesh contributes to the UN Sustainable Development Goals:
-* SDG 2 - Zero Hunger: surplus food reaches people who need it.
-* SDG 12 - Responsible Consumption and Production (target 12.3): less food is wasted along the supply chain.
-* SDG 17 - Partnerships for the Goals: the platform builds partnerships between businesses and non-profit organizations.
-  
-# How it works
-1. Restaurant posts a donation. A verified restaurant publishes a listing: what food is available, quantity, expiry or "best before" time, pickup address and pickup window.
-2. Charity claims it. A verified charitable organization browses nearby listings and sends a pickup request. The restaurant confirms it.
-3. Pickup and distribution. The charity collects the food during the agreed window and distributes it. Both sides mark the donation as completed.
-   
-# Features
-| Feature | Status | 
-|----------|----------|
-| Registration for restaurants and charities (with manual verification)   | MVP  |
-| Create, edit and cancel donation listings    | MVP   |
-| Browse listings and request pickup    | MVP   |
-| Confirm / complete donations   | MVP   |
-| Map view of nearby listings (OpenStreetMap)    | Planned   |
-| Notifications (email)    | Planned   |
-| Kazakh / Russian / English interface    | Planned   |
-| Donation statistics (meals saved, weight)    | Planned  |
+Ulesh is an open-source project that connects restaurants and charity organizations in Kazakhstan to reduce food waste. Restaurants can share safe surplus food before it expires, and charities can request it for people in need. "Ulesh" means "share" or "portion" in Kazakh.
 
-# Documentation
-* [Code of Conduct](https://github.com/asaaaanmyrza/Ulesh/blob/main/CODE_OF_CONDUCT.md)
-* [Privacy and Data Collection Plan](https://github.com/asaaaanmyrza/Ulesh/blob/main/PRIVACY.md)
-* [Licence](https://github.com/asaaaanmyrza/Ulesh/blob/main/LICENSE)
-* [Contribution](https://github.com/asaaaanmyrza/Ulesh/blob/main/CONTRIBUTING.md)
-* [System Architecture](https://github.com/asaaaanmyrza/Ulesh/blob/main/docs/architecture.md)
-* [User Guidelines](https://github.com/asaaaanmyrza/Ulesh/blob/main/docs/user-guide.md)
+## Problem
 
-# Safety and Do No Harm
-Food donation involves real health risks, so Ulesh is built around a few principles:
+Large amounts of edible food are thrown away while many people need support. According to the UNEP Food Waste Index Report 2024, about 1.05 billion tonnes of food waste were generated worldwide in 2022, including inedible parts. Source: [UNEP press release](https://www.unep.org/en/news-and-stories/press-release/world-squanders-over-1-billion-meals-day-un-report). This is a global figure, not a statistic for Kazakhstan.
 
-* Food safety first. Restaurants must only list food that is safe to eat, correctly stored, and within its expiry or best-before time. Responsibility for food quality stays with the donating restaurant, and listings must show handling and allergen information.
-* Verified participants. Restaurants and charities are manually verified before they can post or claim donations.
-* Non-discrimination. All verified charitable organizations have equal access to listings, regardless of size, location, or the beneficiaries they serve. Ulesh does not allow content or behavior that discriminates against people.
-* Respectful community. All participants and contributors follow our Code of Conduct.
+## Solution
 
-# Privacy and Data Security
-Ulesh follows a data-minimization approach:
-* What we collect: organization name, contact person, email, phone number, and pickup address. We do not collect data about the people who receive food.
-* How we protect it: passwords are hashed, connections use HTTPS, access is role-based, and secrets are kept in environment variables, never in the repository.
-* Retention and deletion: data is kept only as long as needed, and organizations can request deletion of their account and data at any time.
-* Legal alignment: we aim to comply with the Law of the Republic of Kazakhstan on Personal Data and Their Protection.
-* Self-hosting: each deployment is controlled by its operator, so data is not sent to third-party platforms.
-To report a security issue, please email the maintainers (see Contact) instead of opening a public issue.
+Ulesh describes a simple donation flow between two roles:
 
-# Contributing
-Contributions are welcome. Please read [CONTRIBUTING.md](https://github.com/asaaaanmyrza/Ulesh/blob/main/CONTRIBUTING.md) for how to report bugs, suggest features, and submit pull requests. By participating you agree to follow our Code of Conduct.
+1. **Restaurant (donor)** publishes a food offer with quantity, expiry time, pickup window, allergens and storage conditions.
+2. **Charity** browses available offers and sends a request.
+3. **Restaurant** approves or rejects the request.
+4. After pickup, both sides confirm the handover and the donation is marked as completed.
 
-# License and Ownership
-Ulesh is licensed under the MIT License.
-Copyright (c) 2026 the Ulesh team. The project is owned and maintained by our student team:
-* Assan Myrzakhmetov
-* Zholdasbekova Aidana
-* Talgatov Eldiyar
-* Ayanbek Sultanbek
-* Aisultan Suleimenov
+Offer statuses: Available → Requested → Approved → Completed. An offer can also be Cancelled or Expired.
 
-# Contact
-* Issues and feature requests: [GitHub Issues](https://github.com/asaaaanmyrza/Ulesh/issues)
+## Sustainable Development Goals
+
+- **SDG 2 – Zero Hunger:** helps surplus food reach people in need.
+- **SDG 12.3 – Responsible Consumption and Production:** reduces food waste.
+- **SDG 17 – Partnerships for the Goals:** connects businesses and non-profit organizations.
+
+## Project status
+
+| Area | Status |
+|---|---|
+| License, contributing guide, code of conduct, privacy and security policies | Implemented (documents) |
+| Architecture, user guide, product and market analysis, DPG assessment | Implemented (documents) |
+| Interactive browser prototype with fictional data | Implemented as a prototype (`prototype/`) |
+| CI checks and Dependabot configuration for GitHub Actions | Configured |
+| Backend, database, real accounts | Planned |
+| Verification of restaurants and charities | Planned |
+| Maps, notifications, Kazakh/Russian/English interface, impact statistics | Planned |
+
+Ulesh is at the concept, documentation and prototype stage. A production service does not exist yet.
+
+## How to use
+
+The demo is a browser-based prototype in the [`prototype/`](prototype/) folder. It uses fictional data only and does not process real donations. Data is stored in the browser and is not shared between devices.
+
+- Live demo: https://asaaaanmyrza.github.io/Ulesh/prototype/
+- Source code: [`prototype/`](prototype/)
+
+See the [User Guide](docs/user-guide.md) for the step-by-step scenario.
+
+## Safety and privacy
+
+- Restaurants are responsible for the quality and safety of the food they offer. Ulesh is not a food safety inspector.
+- Only food that is safe and not expired should be offered.
+- The demo uses fictional data only. Security measures such as authentication, HTTPS and role-based access are planned for a future backend and are not implemented yet.
+
+See [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md) and [docs/safety-and-threats.md](docs/safety-and-threats.md).
+
+## Documentation
+
+- [User Guide](docs/user-guide.md)
+- [Architecture](docs/architecture.md)
+- [Product concept](product-concept.md) and [Market analysis](market-analysis.md)
+- [DPG assessment](dpg-assessment.md)
+- [Safety and threat model](docs/safety-and-threats.md)
+- [Contributing](CONTRIBUTING.md), [Code of Conduct](CODE_OF_CONDUCT.md), [Privacy](PRIVACY.md), [Security](SECURITY.md)
+
+## How to contribute
+
+We use the workflow Issue → Branch → Commit → Pull Request → Review → Merge. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and follow our [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Team
+
+| Member | GitHub | Role |
+|---|---|---|
+| Asanmyrza | [@asaaaanmyrza](https://github.com/asaaaanmyrza) | Member 1 – Product strategy, market analysis, DPG; repository owner |
+| Eldiyar | [@urluvcupid](https://github.com/urluvcupid) | Member 2 – Interactive prototype and UX |
+| Aisultan | [@iceultanbrynza](https://github.com/iceultanbrynza) | Member 3 – GitHub engineering and governance |
+| Aidana | [@zholdasbekova](https://github.com/zholdasbekova) | Member 4 – Security, privacy, ethics and food safety |
+| Sultan | [@Foresi9ht](https://github.com/Foresi9ht) | Member 5 – Documentation and release |
+
+## License and ownership
+
+Ulesh is released under the [MIT License](LICENSE). The project is owned and maintained by the student team listed above:
+
+- Assan Myrzakhmetov
+- Aidana Zholdasbekova
+- Eldiyar Talgatov
+- Sultanbek Ayanbek
+- Aisultan Suleimenov
+
+The copyright notice is in the [LICENSE](LICENSE) file.
+
+## Contact
+
+- Issues and feature requests: [GitHub Issues](https://github.com/asaaaanmyrza/Ulesh/issues)
+- Security reports: see [SECURITY.md](SECURITY.md)

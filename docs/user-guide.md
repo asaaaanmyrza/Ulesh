@@ -1,58 +1,53 @@
 # Ulesh User Guide
 
-## 1. Introduction
+Ulesh helps restaurants share safe surplus food with charity organizations. This guide describes the donation scenario as it works in the **browser prototype**.
 
-Ulesh is a proposed food donation platform that connects restaurants with charitable organizations. Its main purpose is to reduce food waste by helping businesses share surplus food with organizations that can distribute it to people in need.
+> **Important:** the prototype uses fictional data only. It has no backend, no real accounts and does not process real donations. Real registration and verification are planned for the future platform.
 
-The platform is designed for two primary user groups:
-- **Restaurants:** Businesses that have surplus food available for donation.
-- **Charitable Organizations:** Organizations that request available food for distribution.
+## 1. Open the prototype
 
-## 2. Restaurant User Guide
+- Online: https://asaaaanmyrza.github.io/Ulesh/prototype/
+- Locally: download the repository and open `prototype/index.html` in a current browser with JavaScript enabled.
 
-Restaurants are expected to use Ulesh to publish information about surplus food.
+Data is stored in the browser and is not shared between devices.
 
-### Step 1. Create an Account
-A restaurant representative registers on the platform and provides the required organization information.
+## 2. Restaurant (donor) guide
 
-### Step 2. Publish a Food Offer
-The restaurant creates a food offer containing:
-- Food name and description.
-- Available quantity.
-- Food category.
-- Expiration date or recommended collection deadline.
-- Storage and handling conditions.
-- Pickup location and available collection time.
+1. Choose one of the fictional kitchens in the donor workspace.
+2. Open **Create donation** and fill in the food description, quantity, storage conditions, allergen information and pickup window.
+3. Publish the donation. It appears in the catalog as **Available**.
+4. When a charity sends a request, review it and **approve** or **reject** it.
+5. After approval, confirm the physical handover during the pickup window.
+6. When the charity confirms receipt, the donation becomes **Completed**.
 
-### Step 3. Review Requests
-The restaurant reviews requests submitted by charitable organizations and selects an appropriate request.
+You can cancel a donation before handover. If the collection deadline passes, the donation becomes **Expired**.
 
-### Step 4. Confirm the Donation
-The restaurant confirms the selected request and coordinates the food collection with the organization.
+## 3. Charity guide
 
-## 3. Charitable Organization User Guide
+1. Open the donation catalog and search or filter the available offers.
+2. Open an offer and send a request. Only one pending request is allowed per offer.
+3. Track the request in **My requests**. You can withdraw a pending request.
+4. After the restaurant approves and hands over the food, confirm receipt to complete the donation.
 
-Charitable organizations are expected to use Ulesh to find and request available food donations.
+## 4. Input checks in the demo
 
-### Step 1. Create an Account
-An organization representative registers and provides relevant organization information.
+- Quantity must be greater than zero.
+- Storage conditions and an allergen declaration are required.
+- The pickup window must start before it ends and must end by the use-by time.
+- If allergens are unknown, requests can continue, but handover is blocked until the donor clarifies them.
 
-### Step 2. Browse Available Food
-The organization views published food offers and checks their descriptions, quantities, collection deadlines, and storage conditions.
+These checks run in the browser only. A real service would need server-side validation.
 
-### Step 3. Submit a Request
-The organization selects a suitable offer and submits a request indicating the required quantity and relevant information.
+## 5. Food safety
 
-### Step 4. Receive Confirmation
-The organization waits for the restaurant to review and confirm the request.
+Only suitable food should be offered. Both sides should check expiry dates, storage conditions and safe transport. Ulesh does not inspect food, and the restaurant remains responsible for it. See [safety and threats](safety-and-threats.md).
 
-### Step 5. Collect the Food
-After confirmation, both parties coordinate the collection according to the agreed time and conditions.
+## 6. Current status
 
-## 4. Important Food Safety Considerations
+| Part | Status |
+|---|---|
+| Browser prototype (this guide) | Implemented, fictional data |
+| Real registration and organization verification | Planned |
+| Backend, database, notifications, maps, multiple languages | Planned |
 
-Only food considered suitable for donation should be offered through the platform. Restaurants and charitable organizations should pay attention to expiration dates, storage conditions, and safe transportation.
-
-## 5. Current Project Status
-
-Ulesh is currently a project concept for the SIS №12 assignment. The user scenarios described in this guide represent planned functionality and should not be interpreted as already implemented features.
+See [Architecture](architecture.md) for the demo and target designs.
