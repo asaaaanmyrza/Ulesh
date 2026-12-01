@@ -65,7 +65,7 @@ justified by one or more project documents.
 | 3 | Clear ownership | [README.md](../README.md) | Meets |
 | 4 | Platform independence | [docs/architecture.md](architecture.md) | Meets (by design) |
 | 5 | Documentation | [README.md](../README.md), [docs/user-guide.md](user-guide.md), [CONTRIBUTING.md](../CONTRIBUTING.md) | Meets |
-| 6 | Non-discrimination & Do No Harm | [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md), [docs/safety-principles.md](safety-principles.md) | Meets |
+| 6 | Non-discrimination & Do No Harm | [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md), [docs/safety-and-threats.md‎](safety-and-threats.md‎) | Meets |
 | 7 | Privacy & data security | [PRIVACY.md](../PRIVACY.md) | Meets (by design) |
 
 ## Assessment by criterion
