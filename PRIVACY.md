@@ -1,106 +1,91 @@
-
 # Ulesh — Privacy and Data Protection Plan
+
+> **Status:** Student open-source prototype (v0.1.0, in progress).
+> This document is **not** a production privacy notice and does **not** claim that any
+> security control is implemented unless its status below says **Implemented**.
 
 ## 1. Introduction
 
-Ulesh is an open-source project intended to connect restaurants and charitable organizations in Kazakhstan to facilitate safe food redistribution.
+Ulesh is an open-source project that aims to connect restaurants and charitable
+organizations in Kazakhstan to redistribute safe surplus food.
 
-This document describes the project's planned approach to protecting personal information and maintaining data security.
+This document describes, separately:
 
-Ulesh is currently in the planning stage. The proposed platform does not yet operate a production service or collect personal data through live user registration.
+1. **The current demo** — what the browser prototype (`index.html`) does with data today.
+2. **The future service** — what a real platform would need to collect and protect.
 
-## 2. Planned Data Collection
+## 2. Current demo (v0.1.0)
 
-The future platform may process the following information:
+| Question | Answer for the demo |
+|---|---|
+| Is there registration or login? | **No.** Users switch between demo roles (Restaurant / Charity). This is not authentication. |
+| What data is used? | **Synthetic (invented) data only**: food name, category, quantity, unit, use-by date, pickup window, a fictional pickup location, allergens, storage, status. |
+| Is personal data collected? | **No.** The demo does not ask for names, emails, phone numbers or real addresses. Users must not enter real data. |
+| Where is data stored? | In the browser only (page memory and, if used, `localStorage` on the user's own device). There is no server and no database. |
+| Is data sent anywhere? | The demo code does not send entered data to any server or API. |
+| Can data be deleted? | Yes — the **Reset demo** button and clearing browser storage remove all demo data. |
+| Hosting logs | If the demo is opened through GitHub Pages, GitHub may record technical logs (for example IP address) under its own privacy statement. The Ulesh team does not control or access these logs. |
 
-- Organization name and type.
-- Name and contact details of an authorized representative.
-- Business email address and phone number.
-- Food pickup location.
-- Food listing details, including product type, quantity, expiration date, and storage requirements.
-- Donation request and pickup status.
-- Basic account and security activity records.
+**Rule for testers:** use only invented names and places. Do not type real contacts,
+addresses or personal information into the demo.
 
-Only information necessary for operating the service should be collected.
+## 3. Future service — planned data
 
-Sensitive personal information, such as health records or national identification numbers, should not be collected unless a specific lawful and justified need is established.
+A real platform may need the following data. Retention periods are **TBD** and must be
+defined before production.
 
-## 3. Purpose of Data Processing
+| Data field | Why it is needed | Who can access it | Retention / deletion |
+|---|---|---|---|
+| Organization name and type | Identify and verify participants | Admins; other party in an active donation | TBD before production |
+| Representative name, business email, phone | Coordinate pickup | Admins; other party **only after a request is approved** | TBD before production |
+| Pickup address | Food collection | Charity with an approved request | TBD before production |
+| Food listing (type, quantity, use-by, storage, allergens) | Safe matching | All verified charities (no personal data in listing) | TBD before production |
+| Request and pickup status history | Coordination, dispute handling, statistics | Both parties; admins | TBD before production |
+| Account security logs | Detect abuse and incidents | Authorized admins only | TBD before production |
 
-The planned data processing activities will support:
+We do **not** plan to collect data about the people who finally receive the food,
+health records, or national ID numbers.
 
-- Registration and verification of participating organizations.
-- Communication between restaurants and charitable organizations.
-- Coordination of food donation requests and pickups.
-- Prevention of fraud, abuse, and unsafe transactions.
-- Maintenance of service security and operational records.
+## 4. Purpose and sharing
 
-Personal information will not be sold to advertisers or unrelated third parties.
+Data would be used only to verify organizations, coordinate donations, prevent fraud
+and unsafe transactions, and keep the service secure. Personal data will not be sold
+to advertisers or unrelated third parties. Contact details should be shared only when
+needed for an approved pickup.
 
-## 4. Data Access and Sharing
+## 5. Security measures — status
 
-Access to personal data should be limited according to each user's role.
+| Measure | Status |
+|---|---|
+| Synthetic data only, no real accounts | **Implemented in demo** (by design) |
+| Dynamic text shown with `textContent` / escaping (XSS protection) | **To be verified** — see [docs/security-testing.md](docs/security-testing.md) |
+| HTTPS | Planned (GitHub Pages serves HTTPS; a future backend must also use it) |
+| Password hashing | Planned — no passwords exist in the demo |
+| Role-based access control (server-side) | Planned — demo roles are not real access control |
+| Secrets in environment variables, never in the repository | Planned rule for the backend |
+| Backups, logging, incident response | Planned |
+| Independent security audit | Not done |
 
-For example:
+## 6. Legal compliance
 
-- Restaurants should manage their own food listings and organization information.
-- Charitable organizations should access information required to request and collect available donations.
-- Contact details should be shared only when necessary for donation coordination.
-- Project administrators should receive only the access required for authorized support and security tasks.
+Before collecting real data, the team must review the Law of the Republic of Kazakhstan
+"On Personal Data and Their Protection", define the lawful basis and consent, and
+publish a production privacy notice. This has **not** been done yet. This document is
+not legal advice.
 
-Public food listings should not expose unnecessary personal information.
+## 7. Requests and incidents
 
-## 5. Planned Security Measures
+- Privacy questions about the project: open a GitHub Issue **without personal data**.
+- Security problems: follow [SECURITY.md](SECURITY.md). Do not publish vulnerability
+  details in public Issues.
+- A real privacy contact for users must be published before a live service starts.
 
-The future technical implementation is expected to include:
+## 8. Open source does not mean open personal data
 
-- HTTPS to protect information transmitted between users and the server.
-- Secure account authentication.
-- Strong password hashing rather than storing plaintext passwords.
-- Role-based access control.
-- Restricted access to databases and administrative functions.
-- Secure management of API keys and other credentials.
-- Security updates, backups, and appropriate logging.
-- Protection against unauthorized access and accidental data exposure.
+The source code is public. Passwords, private user records, real contacts and
+credentials must never be committed to this repository.
 
-These safeguards are proposed requirements and have not yet been implemented or independently audited.
+## 9. Review
 
-## 6. Data Retention and Deletion
-
-Ulesh intends to retain personal data only for legitimate and necessary purposes.
-
-Before production deployment, the team must define specific retention periods and deletion procedures consistent with applicable laws and operational requirements.
-
-Users should have a documented way to request access to, correction of, or deletion of their personal information, where legally applicable.
-
-## 7. Consent and Legal Compliance
-
-The project aims to comply with applicable data protection requirements, including the legislation of the Republic of Kazakhstan.
-
-Before collecting real user data, the team will determine the lawful grounds for processing, appropriate notices, and consent mechanisms where required.
-
-Additional legal review may be necessary before public deployment.
-
-## 8. Security Incidents
-
-A future incident response procedure should define how the team will identify, investigate, contain, and document security incidents.
-
-Affected users and relevant authorities should be notified when required by applicable law.
-
-Sensitive security reports must not be published in public GitHub Issues.
-
-## 9. Open Source and Personal Data
-
-Ulesh intends to make its software source code publicly available.
-
-However, open-source software does not mean open access to users' personal data.
-
-Passwords, private user records, confidential documents, and production credentials must not be committed to the public GitHub repository.
-
-## 10. Project Status and Future Review
-
-This document is a preliminary privacy and data protection plan for the Ulesh project.
-
-It is not a claim of implemented security controls or a finalized production privacy notice.
-
-The project team must review and update it before operating a live service, including publishing an appropriate contact method for privacy requests.
+Last reviewed: December 2026 (v0.1.0 prototype). Must be reviewed again before any
+pilot with real organizations.
