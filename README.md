@@ -3,6 +3,8 @@ Ulesh connects restaurants with charitable organizations across Kazakhstan to he
 "Ulesh" (үлес) means "share" or "portion" in Kazakh.
 Note: Ulesh is a student project created for the "Introduction to Open Source Development" course (DPG track). Features marked as planned are not yet implemented.
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_Ulesh-238636?style=for-the-badge)](https://asaaaanmyrza.github.io/Ulesh/prototype/)
+
 # Why Ulesh
 Restaurants often have food that is still safe to eat but cannot be sold, while charitable organizations struggle to find reliable food sources. According to the FAO, roughly one third of food produced for human consumption is lost or wasted globally [TODO: add exact source link]. Ulesh makes it easier for both sides to find each other and coordinate donations.
 Ulesh contributes to the UN Sustainable Development Goals:
