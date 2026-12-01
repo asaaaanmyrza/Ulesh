@@ -8,30 +8,32 @@
 
 | Task | File | Issue | PR | Status |
 |---|---|---|---|---|
-| Separate demo and future service; data table; honest control status | `PRIVACY.md` | #_ | #_ | Done / Draft |
-| Vulnerability reporting policy | `SECURITY.md` | #_ | #_ | Done / Draft |
-| Threat model + role matrix | `docs/safety-and-threats.md` | #_ | #_ | Done / Draft |
-| Reporting channel, review steps, non-discrimination | `CODE_OF_CONDUCT.md` | #_ | #_ | Done / Draft |
-| Security and safety test plan | `docs/security-testing.md` | #_ | #_ | Done / Draft |
+| Separate demo and future service; data table; honest control status | `PRIVACY.md` | #16 | #19 | Done / Draft |
+| Vulnerability reporting policy | `SECURITY.md` | #16 | #19 | Done / Draft |
+| Threat model + role matrix | `docs/safety-and-threats.md` | #16 | #19 | Done / Draft |
+| Reporting channel, review steps, non-discrimination | `CODE_OF_CONDUCT.md` | #17 | #21 | Done / Draft |
+| Security and safety test plan | `docs/security-testing.md` | #17 | #21 | Done / Draft |
 
 ## Checks actually performed
 
 | Check | Result |
 |---|---|
-| Demo tests ST-01 … ST-12 | Not tested _(change only after a real run; give date and commit)_ |
-| Links in my documents open correctly | Not tested |
+| Demo tests ST-01 … ST-12 | Run on 02.12.2026 in Microsoft Edge <158.0.4370.45>, commit [6bcb1bb](https://github.com/asaaaanmyrza/Ulesh/commit/6bcb1bb) (prototype/index.html). All 14 checks Passed. Details in docs/security-testing.md |
+| Console errors during full flow | No errors after opening the prototype with all its files |
+| Links in my documents open correctly | All links work (checked 02.12.2026) |
 
 ## Issues found for other members
 
-- README "Privacy and Data Security" says passwords are hashed and access is role-based as if implemented; PRIVACY.md marks them as planned → comment for M5 (Issue #_).
-- `docs/dpg-self-assessment.md` links to `docs/safety-principles.md`, which does not exist → comment for M1 (Issue #_).
+README (M5): in the “Privacy and Data Security” section, password hashing, HTTPS, and role-based access are described as already working, while in PRIVACY.md they are marked as planned. Issue: README claims planned security controls as implemented.
+docs/dpg-self-assessment.md (M1): there is a reference to docs/safety-principles.md, but that file does not exist. Let the link lead to your docs/safety-and-threats.md.
 
 ## Course SIS applied
 
-_(check numbers against your own assignments — do not guess)_
-- SIS №_ — Code of Conduct / Do No Harm
-- SIS №_ — Privacy and data protection
-- SIS №_ — Security / vulnerability disclosure
+- SIS №3 (DPG Standard): PRIVACY.md and docs/safety-and-threats.md give evidence for the privacy and Do No Harm indicators.
+- SIS №4 (Welcome Mat): updated CODE_OF_CONDUCT.md and added SECURITY.md as community health files.
+- SIS №7 (First Contribution): real workflow – Issues, branches docs/privacy-security and docs/safety-review, commits and Pull Requests.
+- SIS №10 (Documentation Detective): found that README describes planned security controls as implemented, and a broken link in docs/dpg-self-assessment.md (Issues #_ and #_).
+- SIS №11 (Project Rules): reporting channel, review steps and non-discrimination rules in CODE_OF_CONDUCT.md.
 
 ## AI disclosure
 
