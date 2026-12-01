@@ -11,7 +11,7 @@
 ## Links
 - Issue #20 (Improve onboarding docs): https://github.com/asaaaanmyrza/Ulesh/issues/20
 - Pull request #26: https://github.com/asaaaanmyrza/Ulesh/pull/26
-- Roadmap, changelog and evidence: (add Issue and PR links after they are created)
+- Roadmap, changelog and evidence: Issue #27 https://github.com/asaaaanmyrza/Ulesh/issues/27 and Pull request #28 https://github.com/asaaaanmyrza/Ulesh/pull/28
 
 ## Earlier contribution (SIS 12)
 - Issue #1 (License and contribution guidelines): https://github.com/asaaaanmyrza/Ulesh/issues/1
