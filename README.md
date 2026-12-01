@@ -79,6 +79,19 @@ We use the workflow Issue → Branch → Commit → Pull Request → Review → 
 | Aidana | [@zholdasbekova](https://github.com/zholdasbekova) | Member 4 – Security, privacy, ethics and food safety |
 | Sultan | [@Foresi9ht](https://github.com/Foresi9ht) | Member 5 – Documentation and release |
 
-## License
+## License and ownership
 
-Released under the [MIT License](LICENSE).
+Ulesh is released under the [MIT License](LICENSE). The project is owned and maintained by the student team listed above:
+
+- Assan Myrzakhmetov
+- Aidana Zholdasbekova
+- Eldiyar Talgatov
+- Sultanbek Ayanbek
+- Aisultan Suleimenov
+
+The copyright notice is in the [LICENSE](LICENSE) file.
+
+## Contact
+
+- Issues and feature requests: [GitHub Issues](https://github.com/asaaaanmyrza/Ulesh/issues)
+- Security reports: see [SECURITY.md](SECURITY.md)
