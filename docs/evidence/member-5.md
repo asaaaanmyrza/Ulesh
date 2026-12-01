@@ -20,7 +20,7 @@
 ## Checks
 - README, architecture and user guide link to files that exist in `main`: checked.
 - Live demo link opens: checked.
-- Prototype walkthrough in the user guide compared with the demo: (Passed / Not tested – fill in honestly)
+- Prototype walkthrough in the user guide compared with the demo: (Passed)
 
 ## AI use
 Claude was used to draft and edit documentation text and to explain the GitHub workflow. I checked the content against the repository files and I am responsible for it.
