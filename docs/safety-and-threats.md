@@ -17,15 +17,15 @@ Kazakhstan, and agreements that state the responsibility of donors and receivers
 
 | # | Threat | Impact | Mitigation (demo) | Mitigation (planned backend) | Status | Verification |
 |---|---|---|---|---|---|---|
-| T1 | Expired food is listed | Food poisoning | Reject listing if `useBy` is in the past; mark old listings as Expired | Server-side date check; automatic expiry job | To be verified | ST-01 |
-| T2 | Pickup window is after use-by time | Food expires before pickup | Reject if `pickupWindow` end > `useBy` | Same check on server | To be verified | ST-03 |
-| T3 | Allergens missing or unknown | Allergic reaction | Allergens required; Unknown shows a warning and blocks completion | Mandatory allergen field; charity must confirm it read the warning | To be verified | ST-04 |
-| T4 | Wrong storage (cold chain broken) | Spoiled food | Storage field required and shown to charity | Storage checklist at pickup; charity can reject | Planned | – |
-| T5 | Invalid quantity (0, negative) | Wrong data, fake listings | Quantity must be > 0 | Server validation | To be verified | ST-02 |
-| T6 | Double booking (two charities take the same food) | Conflict, wasted trip | Only one active request per offer | Database transaction / lock | To be verified | ST-05 |
-| T7 | Fake organization (fake charity resells food, fake restaurant) | Fraud, unsafe food | Cannot be addressed in the demo (no accounts), so it is labelled Demo | Manual verification of documents before activation; reporting and blocking | Planned | – |
-| T8 | User acts in another role | Unauthorized approval | Demo role switch only; buttons limited by current role | Real authentication + server-side RBAC | To be verified (demo level only) | ST-06 |
-| T9 | Cross-site scripting (XSS) through form text | Script runs in browser, data change | Show user text with `textContent` / escaping | Output encoding, Content Security Policy | To be verified | ST-07 |
+| T1 | Expired food is listed | Food poisoning | Reject listing if `useBy` is in the past; mark old listings as Expired | Server-side date check; automatic expiry job | Implemented in demo | ST-01 |
+| T2 | Pickup window is after use-by time | Food expires before pickup | Reject if `pickupWindow` end > `useBy` | Same check on server | Implemented in demo | ST-03 |
+| T3 | Allergens missing or unknown | Allergic reaction | Allergens required; Unknown shows a warning and blocks completion | Mandatory allergen field; charity must confirm it read the warning | Implemented in demo | ST-04 |
+| T4 | Wrong storage (cold chain broken) | Spoiled food | Storage field required and shown to charity | Storage checklist at pickup; charity can reject | Implemented in demo | – |
+| T5 | Invalid quantity (0, negative) | Wrong data, fake listings | Quantity must be > 0 | Server validation | Implemented in demo | ST-02 |
+| T6 | Double booking (two charities take the same food) | Conflict, wasted trip | Only one active request per offer | Database transaction / lock | Implemented in demo | ST-05 |
+| T7 | Fake organization (fake charity resells food, fake restaurant) | Fraud, unsafe food | Cannot be addressed in the demo (no accounts), so it is labelled Demo | Manual verification of documents before activation; reporting and blocking | Implemented in demo | – |
+| T8 | User acts in another role | Unauthorized approval | Demo role switch only; buttons limited by current role | Real authentication + server-side RBAC | Implemented in demo (demo level only) | ST-06 |
+| T9 | Cross-site scripting (XSS) through form text | Script runs in browser, data change | Show user text with `textContent` / escaping | Output encoding, Content Security Policy | Implemented in demo | ST-07 |
 | T10 | Personal data leak | Privacy harm | Synthetic data only; no contacts in demo | Contacts shown only after approval; HTTPS; access logs | Implemented in demo (by design) / Planned | ST-08 |
 | T11 | Discrimination (some charities ignored or blocked unfairly) | Unequal access to food | All listings visible to every charity in the demo | Transparent rules, first-come order, appeal process, Code of Conduct | Planned | – |
 | T12 | Secrets committed to GitHub | Account takeover | No secrets exist in demo | Environment variables; GitHub secret scanning | Planned | – |
