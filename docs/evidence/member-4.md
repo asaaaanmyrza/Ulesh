@@ -32,7 +32,7 @@ docs/dpg-self-assessment.md (M1): there is a reference to docs/safety-principles
 - SIS №3 (DPG Standard): PRIVACY.md and docs/safety-and-threats.md give evidence for the privacy and Do No Harm indicators.
 - SIS №4 (Welcome Mat): updated CODE_OF_CONDUCT.md and added SECURITY.md as community health files.
 - SIS №7 (First Contribution): real workflow – Issues, branches docs/privacy-security and docs/safety-review, commits and Pull Requests.
-- SIS №10 (Documentation Detective): found that README describes planned security controls as implemented, and a broken link in docs/dpg-self-assessment.md (Issues #_ and #_).
+- SIS №10 (Documentation Detective): found that README describes planned security controls as implemented, and a broken link in docs/dpg-self-assessment.md.
 - SIS №11 (Project Rules): reporting channel, review steps and non-discrimination rules in CODE_OF_CONDUCT.md.
 
 ## AI disclosure
